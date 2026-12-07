@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"errors"
 	"io"
+	"math/bits"
 	"sort"
 
-	"github.com/dgryski/go-bits"
 	"github.com/dgryski/go-bitstream"
 	"github.com/dgryski/go-huff"
 )
@@ -46,7 +46,7 @@ func (z *zstore) compress() {
 	var counts [64]int
 
 	for i := 1; i < len(z.u); i++ {
-		lz := bits.Clz(z.u[i] ^ z.u[i-1])
+		lz := bits.LeadingZeros64(z.u[i] ^ z.u[i-1])
 		if lz == 64 {
 			// duplicate signature, ignore
 			continue
@@ -69,7 +69,7 @@ func (z *zstore) compress() {
 
 	for i := 1; i < len(z.u); i++ {
 		// how much space required to compress this hash?
-		lz := uint32(bits.Clz(z.u[i] ^ z.u[i-1]))
+		lz := uint32(bits.LeadingZeros64(z.u[i] ^ z.u[i-1]))
 		if lz == 64 {
 			// duplicate signature -- ignore
 			continue
