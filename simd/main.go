@@ -115,7 +115,7 @@ func main() {
 	}
 
 	go func() {
-		sigs := make(chan os.Signal)
+		sigs := make(chan os.Signal, 1)
 		signal.Notify(sigs, syscall.SIGHUP)
 
 		for range sigs {
