@@ -109,7 +109,7 @@ func main() {
 		graphite := g2g.NewGraphite(host, 60*time.Second, 5*time.Second)
 		hostname, _ := os.Hostname()
 		hostname = strings.Replace(hostname, ".", "_", -1)
-		namespace := fmt.Sprintf("%s.%s", graphiteNamespace, hostname)
+		namespace := fmt.Sprintf("%s.%s", *graphiteNamespace, hostname)
 		graphite.Register(namespace+".signatures", Metrics.Signatures)
 		graphite.Register(namespace+".requests", Metrics.Requests)
 	}
