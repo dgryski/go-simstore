@@ -236,7 +236,7 @@ func loadConfig(input string, useStore bool, storeSize int, small bool, compress
 
 		if sig%uint64(totalMachines) == uint64(myNumber) {
 			if useVPTree {
-				items = append(items, vptree.Item{sig, uint64(id)})
+				items = append(items, vptree.Item{Sig: sig, ID: uint64(id)})
 			}
 			if useStore {
 				store.Add(sig, uint64(id))
