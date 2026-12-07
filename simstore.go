@@ -11,11 +11,10 @@ It is hard-coded for hamming distance 3 or 6.
 package simstore
 
 import (
+	"math/bits"
 	"runtime"
 	"sort"
 	"sync"
-
-	"github.com/dgryski/go-bits"
 )
 
 type entry struct {
@@ -291,5 +290,5 @@ func unique(ids []uint64) []uint64 {
 
 // distance returns the hamming distance between v1 and v2
 func distance(v1 uint64, v2 uint64) int {
-	return int(bits.Popcnt(v1 ^ v2))
+	return int(bits.OnesCount64(v1 ^ v2))
 }

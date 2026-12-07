@@ -8,8 +8,9 @@ http://irl.cse.tamu.edu/people/sadhan/papers/cikm2011.pdf
 package simhash
 
 import (
+	"math/bits"
+
 	"github.com/dchest/siphash"
-	"github.com/dgryski/go-bits"
 )
 
 // Hash returns a simhash value for the document returned by the scanner
@@ -41,5 +42,5 @@ func Hash(scanner FeatureScanner) uint64 {
 }
 
 func Distance(v1 uint64, v2 uint64) int {
-	return int(bits.Popcnt(v1 ^ v2))
+	return int(bits.OnesCount64(v1 ^ v2))
 }
